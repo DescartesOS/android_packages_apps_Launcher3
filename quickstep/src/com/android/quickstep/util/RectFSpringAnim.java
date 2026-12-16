@@ -214,6 +214,7 @@ public class RectFSpringAnim extends SurfaceReleaseCheck {
             maybeOnEnd();
         });
 
+        final boolean cosAnimation = CosAppAnimation.isEnabled(context);
         float xVelocityPxPerS = velocityPxPerMs.x * 1000;
         float yVelocityPxPerS = velocityPxPerMs.y * 1000;
         float startX = mCurrentCenterX;
@@ -241,8 +242,10 @@ public class RectFSpringAnim extends SurfaceReleaseCheck {
                 new SpringAnimation(this, RECT_CENTER_X)
                         .setSpring(
                                 new SpringForce(endX)
-                                        .setStiffness(mStiffnessX)
-                                        .setDampingRatio(mDampingX)
+                                        .setStiffness(cosAnimation
+                                                ? CosAppAnimation.CLOSE_X_STIFFNESS : mStiffnessX)
+                                        .setDampingRatio(cosAnimation
+                                                ? CosAppAnimation.CLOSE_X_DAMPING : mDampingX)
                         ).setStartValue(startX)
                         .setStartVelocity(xVelocityPxPerS)
                         .addEndListener(onXEndListener);
@@ -251,14 +254,15 @@ public class RectFSpringAnim extends SurfaceReleaseCheck {
                 new SpringAnimation(this, RECT_Y)
                         .setSpring(
                                 new SpringForce(endY)
-                                        .setStiffness(mStiffnessY)
-                                        .setDampingRatio(mDampingY)
+                                        .setStiffness(cosAnimation
+                                                ? CosAppAnimation.CLOSE_Y_STIFFNESS : mStiffnessY)
+                                        .setDampingRatio(cosAnimation
+                                                ? CosAppAnimation.CLOSE_Y_DAMPING : mDampingY)
                         )
                         .setStartValue(startY)
                         .setStartVelocity(yVelocityPxPerS)
                         .addEndListener(onYEndListener);
 
-        final boolean cosAnimation = CosAppAnimation.isEnabled(context);
         float dampingZ = cosAnimation ? CosAppAnimation.CLOSE_SCALE_DAMPING
                 : rp.getFloat(R.dimen.swipe_up_rect_scale_damping_ratio_v2);
         mRectScaleAnim =

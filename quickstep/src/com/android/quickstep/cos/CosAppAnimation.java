@@ -12,14 +12,22 @@ import com.android.launcher3.LauncherPrefs;
 
 public final class CosAppAnimation {
 
-    public static final long LAUNCH_DURATION = 500;
-    public static final long ICON_FADE_DURATION = 43;
+    public static final long LAUNCH_DURATION = 490;
+    public static final long ICON_FADE_DURATION = 50;
 
-    public static final Interpolator OPEN = spring(420f, 1.04f, LAUNCH_DURATION);
+    public static final Interpolator OPEN = spring(340f, 1.07f, LAUNCH_DURATION);
+    public static final Interpolator OPEN_WIDTH = spring(340f, 1.07f, LAUNCH_DURATION);
+    public static final Interpolator OPEN_HEIGHT = spring(300f, 1.12f, LAUNCH_DURATION);
+    public static final Interpolator OPEN_X = spring(340f, 1.1f, LAUNCH_DURATION);
+    public static final Interpolator OPEN_Y = spring(265f, 1f, LAUNCH_DURATION);
 
-    public static final float CLOSE_SCALE_STIFFNESS = 420f;
+    public static final float CLOSE_SCALE_STIFFNESS = 400f;
     public static final float CLOSE_SCALE_DAMPING = 0.82f;
     public static final float CLOSE_MAX_SCALE_PROGRESS = 1.2f;
+    public static final float CLOSE_X_STIFFNESS = 340f;
+    public static final float CLOSE_X_DAMPING = 1f;
+    public static final float CLOSE_Y_STIFFNESS = 260f;
+    public static final float CLOSE_Y_DAMPING = 0.9f;
 
     private CosAppAnimation() { }
 

@@ -974,8 +974,10 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
         MultiValueUpdateListener listener = new MultiValueUpdateListener(
                 cosAnimation ? CosAppAnimation.OPEN : mOpeningInterpolator) {
             FloatProp mDx = new FloatProp(0, prop.dX,
-                    cosAnimation ? CosAppAnimation.OPEN : mOpeningXInterpolator);
-            FloatProp mDy = new FloatProp(0, prop.dY);
+                    cosAnimation ? CosAppAnimation.OPEN_X : mOpeningXInterpolator);
+            FloatProp mDy = cosAnimation
+                    ? new FloatProp(0, prop.dY, CosAppAnimation.OPEN_Y)
+                    : new FloatProp(0, prop.dY);
 
             FloatProp mIconScaleToFitScreen = new FloatProp(prop.initialAppIconScale,
                     prop.finalAppIconScale);
@@ -989,10 +991,22 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
                     new FloatProp(initialWindowRadius, getWindowCornerRadius(mLauncher));
             FloatProp mShadowRadius = new FloatProp(0, finalShadowRadius);
 
-            FloatProp mCropRectCenterX = new FloatProp(prop.cropCenterXStart, prop.cropCenterXEnd);
-            FloatProp mCropRectCenterY = new FloatProp(prop.cropCenterYStart, prop.cropCenterYEnd);
-            FloatProp mCropRectWidth = new FloatProp(prop.cropWidthStart, prop.cropWidthEnd);
-            FloatProp mCropRectHeight = new FloatProp(prop.cropHeightStart, prop.cropHeightEnd);
+            FloatProp mCropRectCenterX = cosAnimation
+                    ? new FloatProp(prop.cropCenterXStart, prop.cropCenterXEnd,
+                            CosAppAnimation.OPEN_X)
+                    : new FloatProp(prop.cropCenterXStart, prop.cropCenterXEnd);
+            FloatProp mCropRectCenterY = cosAnimation
+                    ? new FloatProp(prop.cropCenterYStart, prop.cropCenterYEnd,
+                            CosAppAnimation.OPEN_Y)
+                    : new FloatProp(prop.cropCenterYStart, prop.cropCenterYEnd);
+            FloatProp mCropRectWidth = cosAnimation
+                    ? new FloatProp(prop.cropWidthStart, prop.cropWidthEnd,
+                            CosAppAnimation.OPEN_WIDTH)
+                    : new FloatProp(prop.cropWidthStart, prop.cropWidthEnd);
+            FloatProp mCropRectHeight = cosAnimation
+                    ? new FloatProp(prop.cropHeightStart, prop.cropHeightEnd,
+                            CosAppAnimation.OPEN_HEIGHT)
+                    : new FloatProp(prop.cropHeightStart, prop.cropHeightEnd);
 
             FloatProp mNavFadeOut = new FloatProp(1f, 0f, clampToDuration(
                     NAV_FADE_OUT_INTERPOLATOR, 0, ANIMATION_NAV_FADE_OUT_DURATION,
