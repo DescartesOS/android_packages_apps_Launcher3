@@ -483,4 +483,9 @@
     <string name="action_lock">Lock/Unlock app</string>
     <string name="unlock_app">Unlocked app in recents</string>
     <string name="lock_app">Locked app in recents</string>
+
+    <!-- App animations -->
+    <string name="app_animations_category_title">App animations</string>
+    <string name="cos_app_animations_title">ColorOS app animations</string>
+    <string name="cos_app_animations_summary">Open and close apps with ColorOS style spring motion</string>
 </resources>

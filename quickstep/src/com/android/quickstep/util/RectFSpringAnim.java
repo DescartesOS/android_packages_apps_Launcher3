@@ -36,6 +36,7 @@ import com.android.launcher3.R;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.util.DynamicResource;
 import com.android.quickstep.SurfaceReleaseCheck;
+import com.android.quickstep.cos.CosAppAnimation;
 import com.android.systemui.plugins.ResourceProvider;
 
 import java.lang.annotation.Retention;
@@ -257,15 +258,19 @@ public class RectFSpringAnim extends SurfaceReleaseCheck {
                         .setStartVelocity(yVelocityPxPerS)
                         .addEndListener(onYEndListener);
 
-        float dampingZ = rp.getFloat(R.dimen.swipe_up_rect_scale_damping_ratio_v2);
+        final boolean cosAnimation = CosAppAnimation.isEnabled(context);
+        float dampingZ = cosAnimation ? CosAppAnimation.CLOSE_SCALE_DAMPING
+                : rp.getFloat(R.dimen.swipe_up_rect_scale_damping_ratio_v2);
         mRectScaleAnim =
                 new SpringAnimation(this, RECT_SCALE_PROGRESS)
                         .setSpring(
                                 new SpringForce(1f)
-                                        .setStiffness(mRectStiffness)
+                                        .setStiffness(cosAnimation
+                                                ? CosAppAnimation.CLOSE_SCALE_STIFFNESS
+                                                : mRectStiffness)
                                         .setDampingRatio(dampingZ))
                         .setStartVelocity(velocityPxPerMs.y * minVisibleChange)
-                        .setMaxValue(1f)
+                        .setMaxValue(cosAnimation ? CosAppAnimation.CLOSE_MAX_SCALE_PROGRESS : 1f)
                         .setMinimumVisibleChange(minVisibleChange)
                         .addEndListener((animation, canceled, value, velocity) -> {
                             mRectScaleAnimEnded = true;
@@ -347,7 +352,7 @@ public class RectFSpringAnim extends SurfaceReleaseCheck {
                     break;
             }
             for (OnUpdateListener onUpdateListener : mOnUpdateListeners) {
-                onUpdateListener.onUpdate(mCurrentRect, mCurrentScaleProgress);
+                onUpdateListener.onUpdate(mCurrentRect, Math.min(mCurrentScaleProgress, 1f));
             }
         }
     }

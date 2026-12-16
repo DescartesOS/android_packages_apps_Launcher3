@@ -155,6 +155,18 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:title="@string/app_animations_category_title">
+
+        <SwitchPreferenceCompat
+            android:key="pref_cos_app_animations"
+            android:title="@string/cos_app_animations_title"
+            android:summary="@string/cos_app_animations_summary"
+            android:defaultValue="false"
+            launcher:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:title="@string/quickspace_category_title">
 
         <SwitchPreferenceCompat
